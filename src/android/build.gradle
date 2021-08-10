@@ -1,55 +1,39 @@
-buildscript {
-  repositories {
-    google()
-    mavenCentral()
-  }
-
-  dependencies {
-    if (project == rootProject) {
-        //noinspection GradleDependency
-        classpath rootProject.ext.has('gradleBuildTools') ? rootProject.ext.get('gradleBuildTools') : 'com.android.tools.build:gradle:4.2.2'
-    }
-  }
-}
-
 plugins {
     id "maven-publish"
+    id "com.android.library"
 }
 
-apply plugin: 'com.android.library'
-
 android {
-  compileSdkVersion 30
+    compileSdkVersion 30
 
-  defaultConfig {
-    minSdkVersion 21
-    targetSdkVersion 30
-  }
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 30
+    }
 }
 
 repositories {
-  google()
-  jcenter()
-  mavenCentral()
-  if (project == rootProject) {
-    maven {
-      url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror"
+    google()
+    jcenter()
+    mavenCentral()
+
+    if (project == rootProject) {
+        maven { url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror" }
+    } else {
+        // When building as a dep, the RN's maven repo is locally in the node_modules folder
+        def nodeModulesPath = "${project.buildDir}/../../node_modules/"
+        maven { url "${nodeModulesPath}/react-native/android" }
     }
-  } else {
-    // When building as a dep, the RN's maven repo is locally in the node_modules folder
-    def nodeModulesPath = "${project.buildDir}/../../node_modules/"
-    maven { url "${nodeModulesPath}/react-native/android" }
-  }
 }
 
 dependencies {
-  if (project == rootProject) {
-    // If this is the root project (e.g. Jitpack), specify a version
-    implementation 'com.facebook.react:react-native:0.64.0'
-  } else {
-    //noinspection GradleDynamicVersion
-    api "com.facebook.react:react-native:+"
-  }
+    if (project == rootProject) {
+        // If this is the root project (e.g. Jitpack), specify a version
+        implementation 'com.facebook.react:react-native:0.64.0'
+    } else {
+        //noinspection GradleDynamicVersion
+        api "com.facebook.react:react-native:+"
+    }
 }
 
 afterEvaluate {
