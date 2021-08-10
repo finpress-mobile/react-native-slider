@@ -1,2 +1,2 @@
 install:
-   - cd src/android && ./gradlew -Pversion=$VERSION publishToMavenLocal
+   - cd src/android && ./gradlew publishToMavenLocal
