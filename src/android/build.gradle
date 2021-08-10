@@ -1,6 +1,6 @@
 plugins {
-    id "maven-publish"
     id "com.android.library"
+    id "maven-publish"
 }
 
 android {
@@ -13,10 +13,6 @@ android {
 }
 
 repositories {
-    google()
-    jcenter()
-    mavenCentral()
-
     if (project == rootProject) {
         maven { url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror" }
     } else {
@@ -24,6 +20,10 @@ repositories {
         def nodeModulesPath = "${project.buildDir}/../../node_modules/"
         maven { url "${nodeModulesPath}/react-native/android" }
     }
+
+    google()
+    jcenter()
+    mavenCentral()
 }
 
 dependencies {
