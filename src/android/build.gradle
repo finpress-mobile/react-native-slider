@@ -1,58 +1,49 @@
-buildscript {
-  repositories {
-    google()
-    jcenter()
-  }
-
-  dependencies {
-    //noinspection GradleDependency
-    classpath rootProject.ext.has('gradleBuildTools') ? rootProject.ext.get('gradleBuildTools') : 'com.android.tools.build:gradle:3.3.0'
-    classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
-  }
+plugins {
+    id "com.android.library"
+    id "maven-publish"
 }
-
-def getExtOrDefault(name) {
-  return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties['ReactNativeSlider_' + name]
-}
-
-def getExtOrIntegerDefault(name) {
-  return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties['ReactNativeSlider_' + name]).toInteger()
-}
-
-apply plugin: 'com.android.library'
-apply plugin: 'com.github.dcendents.android-maven'
 
 android {
-  compileSdkVersion getExtOrIntegerDefault('compileSdkVersion')
-  buildToolsVersion getExtOrDefault('buildToolsVersion')
+    compileSdkVersion 30
 
-  defaultConfig {
-    minSdkVersion getExtOrIntegerDefault('minSdkVersion')
-    targetSdkVersion getExtOrIntegerDefault('targetSdkVersion')
-  }
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 30
+    }
 }
 
 repositories {
-  google()
-  jcenter()
-  mavenCentral()
-  if (project == rootProject) {
-    maven {
-      url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror"
+    if (project == rootProject) {
+        maven { url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror" }
+    } else {
+        // When building as a dep, the RN's maven repo is locally in the node_modules folder
+        def nodeModulesPath = "${project.buildDir}/../../node_modules/"
+        maven { url "${nodeModulesPath}/react-native/android" }
     }
-  } else {
-    // When building as a dep, the RN's maven repo is locally in the node_modules folder
-    def nodeModulesPath = "${project.buildDir}/../../node_modules/"
-    maven { url "${nodeModulesPath}/react-native/android" }
-  }
+
+    google()
+    jcenter()
+    mavenCentral()
 }
 
 dependencies {
-  if (project == rootProject) {
-    // If this is the root project (e.g. Jitpack), specify a version
-    implementation 'com.facebook.react:react-native:0.64.0'
-  } else {
-    //noinspection GradleDynamicVersion
-    api "com.facebook.react:react-native:+"
-  }
+    if (project == rootProject) {
+        // If this is the root project (e.g. Jitpack), specify a version
+        implementation 'com.facebook.react:react-native:0.64.0'
+    } else {
+        //noinspection GradleDynamicVersion
+        api "com.facebook.react:react-native:+"
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.wordpress-mobile'
+                artifactId = 'react-native-slider'
+            }
+        }
+    }
 }
