@@ -1,2 +1,5 @@
+jdk:
+   - openjdk11
+
 install:
    - cd src/android && ./gradlew publishToMavenLocal
