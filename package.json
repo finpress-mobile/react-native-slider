@@ -1,7 +1,7 @@
 {
   "main": "src/js/Slider.js",
   "name": "@react-native-community/slider",
-  "version": "3.0.2-wp-3",
+  "version": "3.0.2-wp-4",
   "private": true,
   "workspaces": ["src", "example"],
   "scripts": {
