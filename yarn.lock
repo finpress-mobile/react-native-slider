@@ -2098,7 +2098,7 @@
     prettier "1.16.4"
 
 "@react-native-community/slider@./src":
-  version "3.0.2-wp-2"
+  version "3.0.2-wp-4"
 
 "@types/babel__core@^7.1.0":
   version "7.1.2"
